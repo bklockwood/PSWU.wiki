@@ -1,0 +1,29 @@
+##PSWU test plan
+
+1. Create new VM with target OS. Snapshot/checkpoint in this state.
+1. Log in to desktop via RDP or Hyper-V client.
+	* Must login with Administrator, or account that is in local Administrators group.
+1. Retreive latest version of PSWU
+	* Usually from web version of VSTF
+	* Put PSWU.ps1 in Documents or Documents/WindowsPowershell (as appropriate)
+	* May have to unblock the file (Unblock-file)
+1. Run the script to completion.
+	* Will have to set-executionpolicy unrestricted
+
+##Test pass criteria
+
+Starting from a VM that is freshly installed and has had NO Windows Updates done:
+
+1. Script leaves "PWSU.log" file on Public desktop
+	* Log is complete, showing all updates that were applied.
+1. Script leaves "DONE UPDATING" file on Public desktop
+	* File contains short message indicating ok to delete.
+1. Script completes without errors
+	* Reboots system as necesssary and runs itself again.
+1. No scheduled tasks are left behind. (\PSWU task is no longer present)
+1. Run Windows Update from GUI and "check for updates" - it reports Windows is fully up to date.
+
+##Test history
+
+* Build 120 passed all tests on Windows 8, 8.1, and 2102r2
+* Build 132 passed all tests on Windows 7 Home Premium (after installing .Net Framework 4.5.2 and WMF 4.0)
