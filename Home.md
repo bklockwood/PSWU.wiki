@@ -1,9 +1,9 @@
-## PSWU Summary
+**PSWU Summary**
 
 PSWU, or PowerShell Windows Update, is a script for performing Windows Updates from 
 within PowerShell. Its goal is to simplify patching Windows.
 
-## Sales Pitch (don't worry, it's free)
+**Sales Pitch (don't worry, it's free)**
 
 Installing a new copy of Windows from scratch is a drag. The OS itself installs in less 
 than a half hour. *But then you start slogging through updates.* Start Windows Update, 
@@ -37,7 +37,7 @@ In contrast, PSWU is:
   * Auditable. You have the source code.
   * Modifiable. You have the source code.
 	
-## Functional Description of Current Version
+**Functional Description of Current Version**
 
 1. When invoked on *local* system, fully updates that system, rebooting as necessary.
 	* Software patches only. No driver updates at this time.
@@ -50,7 +50,7 @@ In contrast, PSWU is:
 	* Earlier versions of Windows can use PSWU if they upgrade Powershell to v3 or higher.
   
 
-## Planned Capabilities
+**Planned Capabilities**
 
 1. Update remote systems.
 1. Hide updates specified. Hide is a permanent but reversible action.
@@ -61,4 +61,4 @@ In contrast, PSWU is:
 	* Windows Server 2012 - all versions
 
 
-## History
+**History**
