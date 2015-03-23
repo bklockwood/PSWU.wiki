@@ -1,0 +1,64 @@
+## PSWU Summary
+
+PSWU, or PowerShell Windows Update, is a script for performing Windows Updates from 
+within PowerShell. Its goal is to simplify patching Windows.
+
+## Sales Pitch (don't worry, it's free)
+
+Installing a new copy of Windows from scratch is a drag. The OS itself installs in less 
+than a half hour. *But then you start slogging through updates.* Start Windows Update, 
+check for updates, select everything, click the "Install Updates" button. Wait 1-100
+minutes (depending on your internet connection and the size & number of updates), say 
+"yes" to any dialogs that present themselves, reboot if asked. Repeat this process 
+until no more updates are available. This update process can take hours to complete, 
+and **you** have to babysit the whole thing.
+
+With PSWU, the update process can still take hours - I haven't found any way to
+substantially speed up the download and installation of updates. ***But you don't have to babysit;***
+you just start the script and walk away. PSWU handles the drudgery.
+
+There are a few other tools for this:
+
+* [WSUS](http://en.wikipedia.org/wiki/Windows_Server_Update_Services) 
+	* The gold standard
+	* Requires a server infrastructure and regular administrative work.
+* [wsusoffline](http://www.wsusoffline.net/) 
+	* Requires setup and maintenance. 
+	* It's just the ticket if you want to download updates *once* and apply them to multiple machines, without building a WSUS infrastructure.
+* [windizupdate](http://windizupdate.com/)
+	* No longer maintained.
+	* No clear advantage over Windows Update anyway.
+	* Services like this maintain their own repository of updates. Some may consider this a security hazard; the classic "man in the middle" 
+	  which may itself have maliscious intent, or may be vulnerable to others who do.
+	  
+
+In contrast, PSWU is:
+  * Simple to use. Download PSWU, start an elevated Powershell console, and run the script.
+  * Auditable. You have the source code.
+  * Modifiable. You have the source code.
+	
+## Functional Description of Current Version
+
+1. When invoked on *local* system, fully updates that system, rebooting as necessary.
+	* Software patches only. No driver updates at this time.
+1. Provides a summary log of all updates installed.
+1. Works well on PowerShell v3 and above, which includes:	
+	* Windows 8 - all versions
+	* Windows 8.1 - all versions
+	* Windows Server 2012r2 - all versions
+	* Windows 10 Previews - *not tested, but should work.*
+	* Earlier versions of Windows can use PSWU if they upgrade Powershell to v3 or higher.
+  
+
+## Planned Capabilities
+
+1. Update remote systems.
+1. Hide updates specified. Hide is a permanent but reversible action.
+1. Install all except specified updates.
+1. Works well on PowerShell v2 and above, which includes:
+	* Windows Vista - all versions
+	* Windows 7 - all versions
+	* Windows Server 2012 - all versions
+
+
+## History
