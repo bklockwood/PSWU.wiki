@@ -5,13 +5,16 @@ within PowerShell. Its goal is to simplify patching Windows.
 
 **Sales Pitch (don't worry, it's free)**
 
-Installing a new copy of Windows from scratch is a drag. The OS itself installs in less 
-than a half hour. *But then you start slogging through updates.* Start Windows Update, 
-check for updates, select everything, click the "Install Updates" button. Wait 1-100
-minutes (depending on your internet connection and the size & number of updates), say 
-"yes" to any dialogs that present themselves, reboot if asked. Repeat this process 
-until no more updates are available. This update process can take hours to complete, 
-and **you** have to babysit the whole thing.
+Installing a new copy of Windows from scratch is a drag. The OS itself installs in less than a half hour. *But then you start slogging through updates...* 
+
+1. Start Windows Update, 
+1. check for updates, select everything, click the "Install Updates" button,
+1. Wait 1-100 minutes (depending on your internet connection and the size & number of updates),
+1. say "yes" to any dialogs that present themselves,
+1. reboot if asked,
+1. repeat this process until no more updates are available. 
+
+This update process can take hours to complete, and you're stuck babysitting the whole thing.
 
 With PSWU, the update process can still take hours - I haven't found any way to
 substantially speed up the download and installation of updates. ***But you don't have to babysit;***
