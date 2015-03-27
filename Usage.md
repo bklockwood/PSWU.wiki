@@ -50,10 +50,13 @@ Now I have hidden some updates, and they won't be installed when I run *Install-
 A typical workflow, without stopping to *Show-UpdateList* every time, might look like this:
 
     PS C:\Windows\system32> $myupdates = Get-UpdateList
+    PS C:\Windows\system32> $myupdates.Updates.Count
+    4
+    
     PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2483139, 2977218
     PS C:\Windows\system32> $myupdates | Install-Update
 
-The above 3 commands will get the update list, hide all language packs and the Silverlight pack, then install everything that's left. The final command will output nothing at all, unless there is an error.
+The above commands will get the update list, hide all language packs and the Silverlight pack, then install everything that's left. The final command will output nothing at all, unless there is an error.
 
 You can also UN-hide updates. Here's how:
 
