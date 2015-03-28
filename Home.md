@@ -45,23 +45,18 @@ In contrast, PSWU is:
 1. When invoked on *local* system, fully updates that system, rebooting as necessary.
 	* Software patches only. No driver updates at this time.
 1. Provides a summary log of all updates installed.
-1. Works well on PowerShell v3 and above, which includes:	
+1. Works well on PowerShell v2 and above, which includes:
+	* Windows Vista - all versions
+	* Windows 7 - all versions
+	* Windows Server 2012 - all versions	
 	* Windows 8 - all versions
 	* Windows 8.1 - all versions
 	* Windows Server 2012r2 - all versions
 	* Windows 10 Previews - *not tested, but should work.*
-	* Earlier versions of Windows can use PSWU if they upgrade Powershell to v3 or higher.
-  
 
 **Planned Capabilities**
 
 1. Update remote systems.
-1. Hide updates specified. Hide is a permanent but reversible action.
-1. Install all except specified updates.
-1. Works well on PowerShell v2 and above, which includes:
-	* Windows Vista - all versions
-	* Windows 7 - all versions
-	* Windows Server 2012 - all versions
 
 
 **History**
