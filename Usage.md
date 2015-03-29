@@ -21,7 +21,7 @@ That's pretty unappealing. But now let's run *Get-UpdateList | Show-UpdateList* 
 
 Ah. Better. 
 
-But every time we run *Get-UpdateList*, we must wait 30 secs or more (sometimes several minutes) for WUA to go get the latest list of patches. You'll save time by assign the result of *Get-UpdateList* to a variable, like so: 
+But every time we run *Get-UpdateList*, we must wait 30 secs or more (sometimes several minutes) for WUA to go get the latest list of patches. You'll save time by assigning the result of *Get-UpdateList* to a variable, like so: 
 
     PS C:\Windows\system32> $myupdates = Get-UpdateList
     PS C:\Windows\system32> $myupdates | Show-UpdateList
