@@ -1,5 +1,7 @@
 ##PSWU test plan
 
+_This page is for dev use - it documents how I test each new version of PSWU. So probably not very useful to those of you **using** it._
+
 1. Create new VM with target OS. Snapshot/checkpoint in this state.
 1. Log in to desktop via RDP or Hyper-V client.
 	* Must login with Administrator, or account that is in local Administrators group.
@@ -14,7 +16,7 @@
 
 Starting from a VM that is freshly installed and has had NO Windows Updates done:
 
-1. Script leaves "PWSU.log" file on Public desktop
+1. Script leaves "PSWU.log" file on Public desktop
 	* Log is complete, showing all updates that were applied.
 1. Script leaves "DONE UPDATING" file on Public desktop
 	* File contains short message indicating ok to delete.
@@ -27,3 +29,4 @@ Starting from a VM that is freshly installed and has had NO Windows Updates done
 
 * Build 120 passed all tests on Windows 8, 8.1, and 2102r2
 * Build 132 passed all tests on Windows 7 Home Premium (after installing .Net Framework 4.5.2 and WMF 4.0)
+- moved to GitHub March 22 2015  -
