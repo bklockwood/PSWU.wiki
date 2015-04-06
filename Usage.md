@@ -53,10 +53,10 @@ A typical workflow, without stopping to *Show-UpdateList* every time, might look
     PS C:\Windows\system32> $myupdates.Updates.Count
     4
     
-    PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2483139, 2977218
-    PS C:\Windows\system32> $myupdates | Install-Update
+    PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2977218
+    PS C:\Windows\system32> $myupdates | Install-Update; if (Test-RebootNeeded) {Restart-Computer -force}
 
-The above commands will get the update list, hide all language packs and the Silverlight pack, then install everything that's left. The final command will output nothing at all, unless there is an error.
+The above commands will get the update list, hide the Silverlight pack, then install non-hidden updates and reboot. 
 
 You can also UN-hide updates. Here's how:
 
