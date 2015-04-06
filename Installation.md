@@ -6,15 +6,17 @@ PSWU is tested and working on:
 * Windows 8 and 8.1
 * Windows 2012r2
 
-To install, create a folder called 'PSWU' on your [$PSModulePath](https://msdn.microsoft.com/en-us/library/dd878326(v=vs.85).aspx) and copy these three files to it:
+To install:
+* create a folder called 'PSWU' on your [$PSModulePath](https://msdn.microsoft.com/en-us/library/dd878326(v=vs.85).aspx)
+* copy these three files to the directory you created:
+  * PSWU.psd1
+  * PSWU.psm1
+  * Install-AllUpdates.ps1
+* [Unblock](http://www.thewindowsclub.com/fix-windows-blocked-access-file) the files. In PS v3 and above, you can use the Unblock-File cmdlet.
+* If you haven't already, run the command _Set-ExecutionPolicy Unrestricted_.
+* Run the command: _Import-Module pswu_
 
-* PSWU.psd1
-* PSWU.psm1
-* Install-AllUpdates.ps1
-
-There are other files in the Github download, but they are not necessary to run PSWU. Run 
-
-    Import-Module pswu
+There are other files in the Github download, but they are not necessary to run PSWU. 
 
 ..and you're all done. You can start [using](https://github.com/bklockwood/PSWU/wiki/Usage) PSWU.
 
