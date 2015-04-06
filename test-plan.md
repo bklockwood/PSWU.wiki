@@ -27,6 +27,5 @@ Starting from a VM that is freshly installed and has had NO Windows Updates done
 
 ##Test history
 
-* Build 120 passed all tests on Windows 8, 8.1, and 2102r2
-* Build 132 passed all tests on Windows 7 Home Premium (after installing .Net Framework 4.5.2 and WMF 4.0)
-- moved to GitHub March 22 2015  -
+* Tests 4/6/2015:
+  * Win2012r2, success in 1 pass with 40 updates.
