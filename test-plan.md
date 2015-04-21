@@ -35,6 +35,6 @@ Note that the times given here can't be guaranteed. I downloaded all updates ove
   * Win8.1, success in 2 passes, 1:52 hours:minutes, 2 reboots. 
     * Pass 1: 87 updates in 1:33 hours:minutes, reboot. 
     * Pass 2: 4 updates in 10 minutes. reboot.
-  * Win7, success in 2 passes, 5:09 hours:minutes, x reboot. 
+  * Win7, success in 2 passes, 5:09 hours:minutes, 2 reboots. 
     * Pass 1: 191 updates in 4:27 hours:minutes, reboot.
     * Pass 2: 26 updates in 36 minutes, reboot.
