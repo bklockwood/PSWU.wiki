@@ -1,1 +1,1 @@
-![flowchart](http://i.imgur.com/NSV8AH2.png)
+Just a flowchart showing how the Install-AllUpdates script works internally. To see how to use this module, visit the [Usage](https://github.com/bklockwood/PSWU/wiki/Usage) page. ![flowchart](http://i.imgur.com/NSV8AH2.png)
