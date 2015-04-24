@@ -61,3 +61,5 @@ The above commands will get the update list, hide the Silverlight pack, then ins
 You can also UN-hide updates. Here's how:
 
     PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2483139, 2977218 -UnHide
+
+If you just want to install all available updates, run *Install-AllUpdates*. It will keep installing updates, rebooting as necessary, until there are no more left. It puts a log of its actions on the desktop.
