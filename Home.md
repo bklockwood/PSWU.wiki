@@ -58,5 +58,9 @@ In contrast, PSWU is:
 
 1. Update remote systems.
 
+**Contributions**
+
+Your contributions are welcome. Please do not hesitate to submit issues and/or feature requests. Also feel free to write better documentation or improve the code! 
+
 
 **History**
