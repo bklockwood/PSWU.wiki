@@ -21,3 +21,5 @@ There are other files in the Github download, but they are not necessary to run 
 ..and you're all done. You can start [using](https://github.com/bklockwood/PSWU/wiki/Usage) PSWU.
 
 For more help with installing PSWU, check this [reference](https://msdn.microsoft.com/en-us/library/dd878350(v=vs.85).aspx). Or create a 'question' issue here on Github. 
+
+A user (who prefers to stay anonymous apparently) wrote this 'click next' [guide](https://docs.google.com/document/d/1fVaw7YqFHOiVewYvI6feuSJEozpYcVLAHJgojGb1ndo) to installing and using PSWU.
