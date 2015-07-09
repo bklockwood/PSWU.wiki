@@ -15,6 +15,7 @@ These are links that I saved for help with developing PSWU. Not helpful to those
 * Simple [workflow](http://blogs.technet.com/b/heyscriptingguy/archive/2013/01/23/powershell-workflows-restarting-the-computer.aspx) remotely (?) restarts computer and finishes script
 * Using ps3's [restart-computer](http://www.powershellmagazine.com/2012/11/27/better-restart-computer-cmdlet-in-powershell-3-0/) remotely to run a script that needs a reboot, wait for the boot, and complete script
 * [SOLVED - WUA PREMOTE](https://social.msdn.microsoft.com/Forums/en-US/1cf25e6d-76a3-4d28-81c3-c04bfb5b6e8b/solved-how-to-create-microsoftupdatesession-microsoftupdatesession-?forum=scripting)
+* [Best Practices for Applying Service Packs, Hotfixes and Security Patches](https://technet.microsoft.com/en-us/library/cc750077.aspx) This may be out of date.
  
 Here may be a way to invoke WUA on remote computers: 
 * http://stackoverflow.com/a/24041732/2383
