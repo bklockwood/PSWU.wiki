@@ -31,7 +31,7 @@ There are a few other tools for this:
        * Looks to do the same thing as PSWU's install-allupdates script
        * Simpler, less modular.
 * [Michal Gadja's PSWindowsUpdate module](https://gallery.technet.microsoft.com/scriptcenter/2d191bcd-3308-4edd-9de2-88dff796b0bc)
-       * The inspiration for PSWU. I tried it and thought I could do better, so set to work on PSWU. I ran into the same limitations Michal did. The Scripting Guy [wrote about it](http://blogs.technet.com/b/heyscriptingguy/archive/2012/11/08/use-a-powershell-module-to-run-windows-update.aspx). 
+       * The inspiration for PSWU. I tried it and thought I could do better, so set to work on PSWU. I ran into the same limitations Michal did (basically, [WUA](https://msdn.microsoft.com/en-us/library/windows/desktop/aa387099(v=vs.85).aspx) is an old COM interface with some painful limits). The Scripting Guy [wrote about it](http://blogs.technet.com/b/heyscriptingguy/archive/2012/11/08/use-a-powershell-module-to-run-windows-update.aspx). 
 * [windizupdate](http://windizupdate.com/)
 	* No longer maintained.
 	* No clear advantage over Windows Update anyway.
