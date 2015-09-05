@@ -19,7 +19,7 @@ That's pretty unappealing. But now let's run *Get-UpdateList | Show-UpdateList* 
     2920189 S - - - E 10            11/11/2014 Security Update for Windows Server 20...
     2977218 S - - - - 12            7/23/2014  Microsoft Silverlight (KB2977218)      
 
-Ah. Better. 
+Ah. Better. (The columns are documented [here](https://github.com/bklockwood/PSWU/wiki/Show-UpdateList-columns) and in *get-help get-updatelist*.)
 
 But every time we run *Get-UpdateList*, we must wait 30 secs or more (sometimes several minutes) for WUA to go get the latest list of patches. You'll save time by assigning the result of *Get-UpdateList* to a variable, like so: 
 
