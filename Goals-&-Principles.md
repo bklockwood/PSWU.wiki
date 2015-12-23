@@ -18,3 +18,5 @@
  1. [Pragmatism](http://blog.codinghorror.com/a-pragmatic-quick-reference/).
 1. **No mission creep.**
  1. Get to the goal. Refinements should be to better meet principles, not to change or add to goal.
+1. **PowerShell v2 compatibility throughout**
+ 1. A lot of PSWU users will be using it on Win7, which by default has PS v2. So until Win7 is no longer [supported](https://support.microsoft.com/en-us/lifecycle?C2=14019), this script will be PS v2.
