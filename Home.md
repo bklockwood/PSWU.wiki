@@ -1,6 +1,6 @@
 **PSWU Summary**
 
-PSWU, or PowerShell Windows Update, is a script for performing Windows Updates from within PowerShell. Its goal is to simplify and automate the job of getting your Windows fully patched, especially when you've just installed the OS and have a gazillion patches and multiple reboots to complete.
+PSWU, or PowerShell Windows Update, is a script for performing Windows Updates from within PowerShell. Its [goal](https://github.com/bklockwood/PSWU/wiki/Goals-&-Principles) is to simplify and automate the job of getting your Windows installation patched, especially when you've just installed the OS and have a gazillion patches and multiple reboots to complete.
 
 **Sales Pitch (don't worry, it's free)**
 
