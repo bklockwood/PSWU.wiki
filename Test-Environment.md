@@ -43,7 +43,7 @@ The test VMs (and any special configs):
 * T81
  * Windows 8.1 Pro, installed from Technet disk #4065090
 * T8
- * Windows 8 Pro, installed from Technet disk #4065090
+ * Windows 8 Pro, installed from Technet disk #915440
 * T7
  * Windows 7 Ultimate, installed from Technet disk #677332 (SP1 media)
  * Chose "Work Network" network during install, as there was no default.
