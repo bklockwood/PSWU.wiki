@@ -8,6 +8,7 @@ This is the standard test environment I built for PSWU.
 * Each test VM is installed ("Custom - advanced") from the media specified below. 
  * Default settings are accepted throughout the install.
  * The first user is named "Bob" and given password "P@ssword"
+  * No Microsoft account is configured. Local accounts.
  * When the install is complete, the VM is checkpointed ("snapshotted").
 * Each VM is activated with a valid activation key.
 * The following PowerShell commands are run on each, except where noted below. Another checkpoint is taken afterwards.
