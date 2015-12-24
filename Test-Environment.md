@@ -27,12 +27,8 @@ Enable-PSRemoting
 New-NetFirewallRule -Name Allow_Ping4 -DisplayName "Allow IPV4 Ping" -Protocol ICMPv4 -Enabled True -Profile Any -Action Allow 
 New-NetFirewallRule -Name Allow_Ping6 -DisplayName "Allow IPV6 ping" -Protocol ICMPv6 -Enabled True -Profile Any -Action Allow 
 
-#Set DNS Servers and register addresses
-Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.0.0.3,10.0.0.2
-Register-DnsClient
-
 #Add to domain and rename 
-add-computer -DomainName DOMAINNAME -newName COMPUTERNAME -Credential DOMAIN\USER
+add-computer -DomainName DOMAINNAME -Credential DOMAIN\USER
 ~~~~
 
 The test VMs (and any special configs):
@@ -45,12 +41,12 @@ The test VMs (and any special configs):
  * Windows 8.1 Pro, installed from Technet disk #4065090
 * T8
  * Windows 8 Pro, installed from Technet disk #915440
+ * Manually set to never check for updates.
 * T7
  * Windows 7 Ultimate, installed from Technet disk #677332 (SP1 media)
- * Chose "Work Network" network during install, as there was no default.
+ * Chose "Work Network" network during install, as there was no default. (and 'work' will be required by enable-psremoting)
  * Commands in the 'Enable RDP' section don't work on Win7. Enabled RDP manually
  * Likewise, enabled v4 and v6 ICMP manually.
- * Neither of the DNS commands worked. My network DHCP handled it.
- * add-computer does not support -newname param in PSv2. Renamed manually then ran the command without that param.
+ 
  
 
