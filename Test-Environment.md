@@ -55,6 +55,7 @@ The test VMs (and any special configs):
 * T7
  * Windows 7 Ultimate, installed from Technet disk #677332 (SP1 media)
  * Chose "Work Network" network during install, as there was no default. (and 'work' will be required by enable-psremoting)
+ * Did a checkpoint after the above, but then hid the language packs and performed the first round of updates (211 important + 5 optional). Because that first check can take an hour and that hampers testing! I can always revert to the prior checkpoint for testing Install-AllUpdates.
  * Commands in the 'Enable RDP' section don't work on Win7. Enabled RDP manually
  * Likewise, enabled v4 and v6 ICMP manually.
  * Updates are off.
