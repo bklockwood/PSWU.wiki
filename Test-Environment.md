@@ -42,6 +42,7 @@ The test VMs (and any special configs):
 * T8
  * Windows 8 Pro, installed from Technet disk #915440
  * Manually set to never check for updates.
+ * Forgot to do checkpoint before doing the configs on this page. "O well"
 * T7
  * Windows 7 Ultimate, installed from Technet disk #677332 (SP1 media)
  * Chose "Work Network" network during install, as there was no default. (and 'work' will be required by enable-psremoting)
