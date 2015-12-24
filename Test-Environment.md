@@ -4,7 +4,7 @@ This is the standard test environment I built for PSWU.
  * 16GB of RAM
  * 500GB SSD (samsung 850 EV0).
  * Intel Celeron G1840 CPU
-* Each VM is specified as Generation 1, given 4096MB of startup RAM and a single virtual NIC. All other Hyper-V settings left at default.
+* Each VM is specified as Generation 1, given 4096MB of startup RAM (dynamic) and a single virtual NIC. All other Hyper-V settings left at default.
 * Each test VM is installed ("Custom - advanced") from the media specified below. 
  * Default settings are accepted throughout the install.
  * The first user is named "Bob" and given password "P@ssword"
