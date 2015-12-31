@@ -2,6 +2,8 @@
 These are links that I saved for help with developing PSWU. Not helpful to those of you _using_ it.
 
 * [WUA API](http://msdn.microsoft.com/en-us/library/windows/desktop/aa387292%28v=vs.85%29.aspx)
+* [Success and Error Codes](https://msdn.microsoft.com/en-us/library/windows/desktop/hh968413(v=vs.85).aspx) 
+* [Networking Error Codes](https://msdn.microsoft.com/en-us/library/windows/desktop/aa387293(v=vs.85).aspx)
 * Using wua [from remote](http://msdn.microsoft.com/en-us/library/windows/desktop/aa387288%28v=vs.85%29.aspx)
 * A vbs [example](http://slecluyse.wordpress.com/2010/09/17/trigger-remote-wua-to-install-updates/) ..which may suck
 * A c# [example](http://stackoverflow.com/questions/7639439/using-wua-remotely-using-c-sharp)
