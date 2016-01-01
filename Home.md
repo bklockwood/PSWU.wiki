@@ -24,6 +24,7 @@ There are a few other tools for this:
 * [WSUS](http://en.wikipedia.org/wiki/Windows_Server_Update_Services) 
 	* The gold standard
 	* Requires a server infrastructure and regular administrative work.
+* Boe Prox's [POSHPAIG](http://poshpaig.codeplex.com/) (discussed [here](http://blogs.technet.com/b/heyscriptingguy/archive/2011/08/13/use-powershell-to-audit-and-install-windows-patches.aspx)) looks pretty good! I have not looked at code or usage yet. While coded differently (VBscript!) it accomplishes many of the goals I hope to achieve. However, Boe chose a GUI interface and I want to stay on the commandline.
 * [wsusoffline](http://www.wsusoffline.net/) 
 	* Requires setup and maintenance. 
 	* It's just the ticket if you want to download updates *once* and apply them to multiple machines, without building a WSUS infrastructure.
