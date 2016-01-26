@@ -14,5 +14,5 @@ Sidebar
  * [Test History](https://github.com/bklockwood/PSWU/wiki/Test-History)
 * [Dev Links](https://github.com/bklockwood/PSWU/wiki/Dev-Links)
  * [Windows Version Numbers](https://github.com/bklockwood/PSWU/wiki/Windows-Version-Numbers)
- * [Windows Update Classifications](https://github.com/bklockwood/PSWU/wiki/Windows-Update-Classifications)
+ * [WU Classifications](https://github.com/bklockwood/PSWU/wiki/Windows-Update-Classifications)
  * [Install-Allupdates Flowchart](https://github.com/bklockwood/PSWU/wiki/Install-AllUpdates-Flowchart)
