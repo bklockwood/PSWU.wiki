@@ -2,7 +2,7 @@ Sidebar
 
 * [Home (about PSWU)](https://github.com/bklockwood/PSWU/wiki)
 * [Goals & Principles](https://github.com/bklockwood/PSWU/wiki/Goals-&-Principles)
-* [Installing PSWU](https://github.com/bklockwood/PSWU/wiki/Installation)
+* [Installing PSWU](https://github.com/bklockwood/PSWU/wiki/Installing-PSWU)
 * [Using PSWU](https://github.com/bklockwood/PSWU/wiki/Using-PSWU)
  * [Get-UpdateList](https://github.com/bklockwood/PSWU/wiki/Get-UpdateList)
  * [Hide-Update](https://github.com/bklockwood/PSWU/wiki/Hide-Update)
