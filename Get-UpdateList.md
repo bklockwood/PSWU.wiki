@@ -79,16 +79,10 @@ NOTES
     3101246 S - - - E 1  Important 11/10/2015 Security Update for Windows Server 2012 R2 (KB3101246)
     3102939 S - - - E 2  Important 11/10/2015 Security Update for Windows Server 2012 R2 (KB3102939)
     3092601 S - - - E 0  Important 11/10/2015 Security Update for Windows Server 2012 R2 (KB3092601)
-    
-    
-    
-    
-    
+
     -------------------------- EXAMPLE 2 --------------------------
     
     PS C:\>(Get-UpdateList).Count
-    
-    
     5
     
     Shows that there are 5 updates available.
