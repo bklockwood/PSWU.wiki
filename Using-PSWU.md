@@ -1,65 +1,53 @@
-[WUA](https://msdn.microsoft.com/en-us/library/windows/desktop/aa387292(v=vs.85).aspx), the Windows Update Agent API, is written as a COM interface in Windows. You may not care about this, but it shapes the way we must use PSWU. We must always be working on an [IUpdateCollection](https://msdn.microsoft.com/en-us/library/windows/desktop/aa386107(v=vs.85).aspx) object, and so far, the only way I have found to create one is to invoke Get-UpdateList, which fetches the most recent list of updates from MS and filters out all the ones that have already been applied.
+If we import the PSWU module and run ````Get-UpdateList```` on a Windows 8.1 system, the result might look like this:
 
-So this is Rule One, then: **all pipelines must start with a Get-UpdateList function, or an object created by one**.
+````
+PS> get-updatelist | ft -Autosize
 
-If we import the PSWU module and run *Get-UpdateList*, the result is:
+KB      I O T H D R E MB  Severity  Published Title                                                                                   
+--      - - - - - - - --  --------  --------- -----                                                                                   
+3004394 - * S H D - E 1             12/9/2014 Update for Windows 8.1 for x64-based Systems (KB3004394)
+3004361 - * S - D - E 0   Important 2/10/2015 Security Update for Windows 8.1 for x64-based Systems (KB3004361)                       
+3000483 - * S - D - E 6   Critical  2/10/2015 Security Update for Windows 8.1 for x64-based Systems (KB3000483)                                
+3013769 - O S - - - E 56            4/14/2015 Update for Windows 8.1 for x64-based Systems (KB3013769)
+3012973 - O S - - - - 2,6           11/25/... Upgrade to Windows 10 Pro, version 1511, 10586 
+````
+The columns are documented [here](https://github.com/bklockwood/PSWU/wiki/Get-UpdateList).
 
-    ResultCode RootCategories                  Updates                         Warnings                       
-    ---------- --------------                  -------                         --------                       
-             2 System.__ComObject              System.__ComObject              System.__ComObject             
+Some things to notice about the above output:
+* KB3004394 has an "H" in the 5th column. That's because it is *Hidden*, and will **not** be installed by the ````Install-Update```` command. Hiding updates is easy, as I will shown in a moment.
+* The first 3 updates have a "D" in the 6th column; they have already been downloaded.
+* The last two updates have an "O" in the 3rd column, indicating that Microsoft considers them optional. I have yet to learn their criteria for this designation!
 
-That's pretty unappealing. But now let's run *Get-UpdateList | Show-UpdateList* and see what we get:
+Suppose I know that [KB3004394](https://support.microsoft.com/en-us/kb/3004394) will be harmful to my systems - in fact an earlier version of this patch [did have problems](http://www.infoworld.com/article/2858738/microsoft-windows/microsoft-recommends-that-you-uninstall-botched-patch-kb-3004394.html). So for this example, I hid it, like this:
 
-    4 updates available:
-    
-    KB      T H D R E MB  Severity  Published  Title                                   
-    --      - - - - - --  --------  ---------  -----                                   
-    2901128 S - - - E 5   Important 2/28/2014  Security Update for Microsoft .NET Fr...
-    3012199 S - - - E 10            12/9/2014  Update for Windows Server 2012 R2 (KB...
-    2920189 S - - - E 10            11/11/2014 Security Update for Windows Server 20...
-    2977218 S - - - - 12            7/23/2014  Microsoft Silverlight (KB2977218)      
+````
+PS>Hide-Update -KBID 3004394
 
-Ah. Better. (The columns are documented [here](https://github.com/bklockwood/PSWU/wiki/Show-UpdateList-columns) and in *get-help get-updatelist*.)
+PS>
+````
 
-But every time we run *Get-UpdateList*, we must wait 30 secs or more (sometimes several minutes) for WUA to go get the latest list of patches. You'll save time by assigning the result of *Get-UpdateList* to a variable, like so: 
+No output was given because that's how PowerShell rolls: if there's nothing interesting to say, then say nothing! To **unhide** it, we would just run:
 
-    PS C:\Windows\system32> $myupdates = Get-UpdateList
-    PS C:\Windows\system32> $myupdates | Show-UpdateList
-    4 updates available:
+````
+PS>Hide-Update -KBID 3004394 -UnHide
 
-    KB      T H D R E MB  Severity  Published  Title                                   
-    --      - - - - - --  --------  ---------  -----                                   
-    2901128 S - - - E 5   Important 2/28/2014  Security Update for Microsoft .NET Fr...
-    3012199 S - - - E 10            12/9/2014  Update for Windows Server 2012 R2 (KB...
-    2920189 S - - - E 10            11/11/2014 Security Update for Windows Server 20...
-    2977218 S - - - - 12            7/23/2014  Microsoft Silverlight (KB2977218)       
+PS>
+````
 
-    PS C:\Windows\system32> $myupdates | Hide-Updates -KBID 2977218, 2920189
-    PS C:\Windows\system32> $myupdates | Show-UpdateList
-    4 updates available:
+By the way, MS have fixed KB3004394 - I know of no current reason to keep it hidden.
 
-    KB      T H D R E MB  Severity  Published  Title                                   
-    --      - - - - - --  --------  ---------  -----                                   
-    2901128 S - - - E 5   Important 2/28/2014  Security Update for Microsoft .NET Fr...
-    3012199 S - - - E 10            12/9/2014  Update for Windows Server 2012 R2 (KB...
-    2920189 S H - - E 10            11/11/2014 Security Update for Windows Server 20...
-    2977218 S H - - - 12            7/23/2014  Microsoft Silverlight (KB2977218)
-    
-Now I have hidden some updates, and they won't be installed when I run *Install-Updates*.
+If we now wanted to install all non-hidden updates, and reboot the system if needed, we would run the ````Install-Update```` command like so:
 
-A typical workflow, without stopping to *Show-UpdateList* every time, might look like this:
+````
+PS C:\> Install-Update -Reboot
+WARNING: Updates installed; rebooting.
+````
 
-    PS C:\Windows\system32> $myupdates = Get-UpdateList
-    PS C:\Windows\system32> $myupdates.Updates.Count
-    4
-    
-    PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2977218
-    PS C:\Windows\system32> $myupdates | Install-Update; if (Test-RebootNeeded) {Restart-Computer -force}
+If you'd rather reboot manually, you can leave off the ````-Reboot```` option.
 
-The above commands will get the update list, hide the Silverlight pack, then install non-hidden updates and reboot. 
+A few KB numbers people like to know about, for hiding:
 
-You can also UN-hide updates. Here's how:
+* 2977218 Silverlight
+* 2483139 All Language Packs (Windows 7)
+* 3012973 Upgrade to Windows 10 
 
-    PS C:\Windows\system32> $myupdates | Hide-Update -KBID 2483139, 2977218 -UnHide
-
-If you just want to install all available updates, run *Install-AllUpdates*. It will keep installing updates, rebooting as necessary, until there are no more left. It puts a log of its actions on the desktop.
