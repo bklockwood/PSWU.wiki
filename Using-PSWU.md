@@ -1,3 +1,4 @@
+#####List available updates
 If we import the PSWU module and run ````Get-UpdateList```` on a Windows 8.1 system, the result might look like this:
 
 ````
@@ -18,6 +19,7 @@ Some things to notice about the above output:
 * The first 3 updates have a "D" in the 6th column; they have already been downloaded.
 * The last two updates have an "O" in the 3rd column, indicating that Microsoft considers them optional. I have yet to learn their criteria for this designation!
 
+#####Hide updates you don't want
 Suppose I know that [KB3004394](https://support.microsoft.com/en-us/kb/3004394) will be harmful to my systems - in fact an earlier version of this patch [did have problems](http://www.infoworld.com/article/2858738/microsoft-windows/microsoft-recommends-that-you-uninstall-botched-patch-kb-3004394.html). So for this example, I hid it, like this:
 
 ````
@@ -36,6 +38,12 @@ PS>
 
 By the way, MS have fixed KB3004394 - I know of no current reason to keep it hidden.
 
+A few updates that sysadmins like to hide:
+* 2977218 Silverlight
+* 2483139 All Language Packs (Windows 7)
+* 3012973 Upgrade to Windows 10 
+
+#####Install Updates
 If we now wanted to install all non-hidden updates, and reboot the system if needed, we would run the ````Install-Update```` command like so:
 
 ````
@@ -44,10 +52,3 @@ WARNING: Updates installed; rebooting.
 ````
 
 If you'd rather reboot manually, you can leave off the ````-Reboot```` option.
-
-A few KB numbers people like to know about, for hiding:
-
-* 2977218 Silverlight
-* 2483139 All Language Packs (Windows 7)
-* 3012973 Upgrade to Windows 10 
-
