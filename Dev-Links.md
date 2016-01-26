@@ -14,10 +14,3 @@ These are links that I saved for help with developing PSWU. Not helpful to those
  
 [Checking](http://stackoverflow.com/a/9216035/2383) for last detect/download/install times.
  
-What doesn't work (for remote download/update):
-* Invoke WUA remotely for download or install methods (access denied)
-  * $Installer = New-Object -ComObject Microsoft.Update.Installer (E_ACCESSDENIED)
-  * Tried running it in a scriptblock via invoke-command
-  * Tried pushing the entire module to the remote PC and invoking cmdlets remotely. Still fails E_ACCESSDENIED
-  * Possible to change security on IUpdateDownloader, IUpdateInstaller?
-  
