@@ -28,7 +28,9 @@ PS>Hide-Update -KBID 3004394
 PS>
 ````
 
-No output was given because that's how PowerShell rolls: if there's nothing interesting to say, then say nothing! To **unhide** the same update, we would just run:
+No output was given because that's how PowerShell rolls: if there's nothing interesting to say, then say nothing! 
+
+To **unhide** the same update, we would just run:
 
 ````
 PS>Hide-Update -KBID 3004394 -UnHide
