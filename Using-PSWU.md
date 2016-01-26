@@ -51,7 +51,9 @@ PS C:\> Install-Update -Reboot
 WARNING: Updates installed; rebooting.
 ````
 
-If you'd rather reboot manually, you can leave off the ````-Reboot```` option.
+If you'd rather reboot manually, you can leave off the ````-Reboot```` parameter.
+
+You can skip all Optional updates with the ````-SkipUpdates```` parameter
 
 #####List Installed Updates
 ````
