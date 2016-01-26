@@ -55,7 +55,7 @@ WARNING: Updates installed; rebooting.
 
 If you'd rather reboot manually, you can leave off the ````-Reboot```` parameter.
 
-You can skip all Optional updates with the ````-SkipUpdates```` parameter
+You can skip all Optional updates with the ````-SkipOptional```` parameter
 
 #####List Installed Updates
 ````
