@@ -15,11 +15,11 @@ KB      I O T H D R E MB  Severity  Published Title
 The columns are documented [here](https://github.com/bklockwood/PSWU/wiki/Get-UpdateList).
 
 Some things to notice about the above output:
-* KB3004394 has an "H" in the 5th column. That's because it is *Hidden*, and will **not** be installed by the ````Install-Update```` command. Hiding updates is easy, as I will shown in a moment.
+* KB3004394 has an "H" in the 5th column. That's because it is *Hidden*, and will **not** be installed by the ````Install-Update```` command. Hiding updates is easy, as I will show in a moment.
 * The first 3 updates have a "D" in the 6th column; they have already been downloaded.
 * The last two updates have an "O" in the 3rd column, indicating that Microsoft considers them optional. I have yet to learn their criteria for this designation!
 
-#####Hide Updates You Don't Want 
+#####Hide/Unhide Updates To Control Which Ones Will Be Installed
 Suppose I know that [KB3004394](https://support.microsoft.com/en-us/kb/3004394) will be harmful to my systems - in fact an earlier version of this patch [did have problems](http://www.infoworld.com/article/2858738/microsoft-windows/microsoft-recommends-that-you-uninstall-botched-patch-kb-3004394.html). So for this example, I hid it, like this:
 
 ````
