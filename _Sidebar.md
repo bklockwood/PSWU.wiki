@@ -8,6 +8,7 @@ Sidebar
  * [Hide-Update](https://github.com/bklockwood/PSWU/wiki/Hide-Update)
  * [Install-Update](https://github.com/bklockwood/PSWU/wiki/Install-Update)
  * [Get-UpdateHistory](https://github.com/bklockwood/PSWU/wiki/Get-UpdateHistory)
+ * [Remoting](https://github.com/bklockwood/PSWU/wiki/Remoting-PSWU-Commands)
 * [PSWU Testing]()
  * [Test Environment](https://github.com/bklockwood/PSWU/wiki/Test-Environment)
  * [Test Plan/Procedure](https://github.com/bklockwood/PSWU/wiki/Test-Plan)
