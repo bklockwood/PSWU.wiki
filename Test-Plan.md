@@ -3,6 +3,7 @@
 _This page is for dev use - it documents how I test each new version of PSWU. So probably not very useful to those of you **using** it._
 
 1. Create new VM with target OS. Snapshot/checkpoint in this state.
+1. Stop or pause all other VMs on the host machine. 
 1. Log in to desktop via RDP or Hyper-V client.
 	* Must login with Administrator, or account that is in local Administrators group.
 1. Retreive latest version of PSWU
