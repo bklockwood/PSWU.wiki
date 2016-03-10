@@ -16,7 +16,7 @@ Note that the times given here can't be guaranteed. I downloaded all updates ove
  * **Win8.1 Pro**
     * Pass 1: xx updates in x:xx hours:minutes
  * **Win10**
-    * Pass 1: 4 updates in 0:xx hours:minutes. Reboot. System up-to-date.
+    * Pass 1: 4 updates in 0:36 hours:minutes (including 1 reboot). System up-to-date.
  * **Win2012r2**
     * Pass 1: xx updates in x:xx hours:minutes
  * **Win2008r2**
