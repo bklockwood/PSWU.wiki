@@ -1,11 +1,11 @@
 The following PSWU cmdlets/functions have remoting:
 
-* Install-AllUpdates (via Scheduled Task)
+* Install-AllUpdates _(via Scheduled Task)_
 * Test-RebootNeeded
-* Hide-Update (via Scheduled Task)
+* Hide-Update _(via Scheduled Task)_
 * Get-UpdateHistory
 * Get-UpdateList
-* Install-Update (via Scheduled Task)
+* Install-Update _(via Scheduled Task)_
 * Install-PSWU
 
 By _remoting_, I mean that you can specify a -Computername parameter, and the specified computer will execute the command. However, the indicated commands do what I call 'remoting via Scheduled task', which isn't what an experienced PowerShell user would expect. See the section below for more discussion.
@@ -25,4 +25,4 @@ PSWU depends on the Windows Update Agent API ([WUA API](https://msdn.microsoft.c
 
 But it was still worthwhile to be able to perform these actions remotely. So I fell back to a rather brute mechanism: the entire module is copied to the remote system, and then a scheduled task is created. This scheduled task then runs the same cmdlet locally on the target machine, with whatever parameters you supplied. It works, but it is clumsy and slow.
 
-TO DO: write about how this complicates communication. can't get status back from the remote cmdlet
+Commands which work this way are at some disadvantage when it comes to reporting their status back to the person who invoked them. To see what work has been done on remote systems, check eventlogs and scheduled task status as demonstrated in the _Watching PSWU_ section of [Using PSWU](https://github.com/bklockwood/PSWU/wiki/Using-PSWU). 
