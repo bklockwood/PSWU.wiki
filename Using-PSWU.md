@@ -77,3 +77,56 @@ Hide-Update BobPC -KBID 3012973
 Install-Update -Computername CathyPC
 Get-UpdateHistory DavePC
 ````
+
+#####Watching PSWU In Action
+You can execute any PSWU command with the ````-Verbose```` parameter, but this provides little information for those commands execute [remotely via scheduled tasks](https://github.com/bklockwood/PSWU/wiki/Remoting-PSWU-Commands). For these, it is best to check the eventlog on the remote system. 
+
+PSWU logs most of its actions in the Event Log. Here it is in the GUI, on a Windows 8.1 system. Note that PSWU logs events to its own self-named event log:
+
+![PSWU in Event Viewer](http://i.imgur.com/89VJ7ZB.png)
+
+Some events appear to be out of order. I think this is a bug in Event Viewer (events that happen in the same clock second are not sorted by their RecordID). Here is the same log shown with a PowerShell query that orders events correctly:
+
+````
+PS> get-winevent -ComputerName t81 -logname pswu | sort-object recordid | format-table recordid, timecreated, Providername, ID, message -AutoSize  
+
+RecordId TimeCreated           ProviderName       Id Message                                                                          
+-------- -----------           ------------       -- -------                                                                          
+       1 3/9/2016 5:33:01 PM   Install-AllUpdates  2 Starting locally with params: -Computername t81 -SkipOptional -Verbose  ...      
+       2 3/9/2016 5:35:57 PM   Get-UpdateList     52 211 update(s) found in 53 seconds.                                               
+       3 3/9/2016 5:35:58 PM   Install-AllUpdates  6 204 update(s) will be installed. ...                                             
+       4 3/9/2016 5:35:59 PM   Install-Update     27 204 eligible updates found. ...                                                  
+       5 3/9/2016 6:13:55 PM   Install-Update     29 Downloaded successfully; beginning install of 204 updates                        
+       6 3/9/2016 10:32:59 PM  Install-Update     31 Installed updates successfully.                                                  
+       7 3/9/2016 10:32:59 PM  Install-Update     33 Updates installed; please reboot soon.                                           
+       8 3/9/2016 10:32:59 PM  Install-AllUpdates  7 Returning to start.                                                              
+       9 3/9/2016 10:33:00 PM  Install-AllUpdates  2 Starting locally with params: -Computername t81  ...                             
+      10 3/9/2016 10:33:00 PM  Install-AllUpdates  4 Restart needed. Creating startup task and rebooting.                             
+      11 3/9/2016 10:33:02 PM  New-PSTask         61 Task PSWU Install-AllUpdates (AtBoot) was created on T81                         
+      12 3/9/2016 10:33:02 PM  Install-AllUpdates  4 Restart commence NOW                                                             
+      13 3/9/2016 10:44:41 PM  Install-AllUpdates  2 Starting locally with params: -Computername t81  ...                             
+      14 3/9/2016 10:48:09 PM  Get-UpdateList     52 14 update(s) found in 24 seconds.                                                
+      15 3/9/2016 10:48:09 PM  Install-AllUpdates  6 14 update(s) will be installed. ...  
+````
+You can also see that I made the above query from a remote system. 
+
+You many find yourself wondering if any PSWU scheduled jobs are still running on a remote system. Using standard PowerShell this is easy to find out:
+
+````
+PS> invoke-command -ComputerName t81 {Get-ScheduledTask | where-object Taskname -like "PSWU*" | ft -AutoSize}
+
+TaskPath TaskName                             State  
+-------- --------                             -----  
+\        PSWU Install-AllUpdates (AtBoot)     Running
+\        PSWU Install-AllUpdates (FromRemote) Ready
+````
+
+To find out a little more about the task which is still running:
+
+````
+PS> invoke-command -ComputerName t81 {Get-ScheduledTaskInfo -TaskName "PSWU Install-AllUpdates (AtBoot)" | format-table -AutoSize}
+
+LastRunTime          LastTaskResult NextRunTime NumberOfMissedRuns TaskName                         TaskPath PSComputerName
+-----------          -------------- ----------- ------------------ --------                         -------- --------------
+3/11/2016 9:36:36 PM         267009                              0 PSWU Install-AllUpdates (AtBoot)                        
+````
