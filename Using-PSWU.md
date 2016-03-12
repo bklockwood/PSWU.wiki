@@ -79,7 +79,7 @@ Get-UpdateHistory DavePC
 ````
 
 #####Watching PSWU In Action
-You can execute any PSWU command with the ````-Verbose```` parameter, but this provides little information for those commands execute [remotely via scheduled tasks](https://github.com/bklockwood/PSWU/wiki/Remoting-PSWU-Commands). For these, it is best to check the eventlog on the remote system. 
+You can execute any PSWU command with the ````-Verbose```` parameter, but this provides little information for those commands which execute [remotely via scheduled tasks](https://github.com/bklockwood/PSWU/wiki/Remoting-PSWU-Commands). For these, it is best to check the eventlog on the remote system. 
 
 PSWU logs most of its actions in the Event Log. Here it is in the GUI, on a Windows 8.1 system. Note that PSWU logs events to its own self-named event log:
 
