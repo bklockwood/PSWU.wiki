@@ -55,10 +55,11 @@ The test VMs (and any special configs):
 * T7
  * Windows 7 Ultimate, installed from Technet disk #677332 (SP1 media)
  * Chose "Work Network" network during install, as there was no default. (and 'work' will be required by enable-psremoting)
+ * Chose _Use recommended settings_ at [this screen](http://imgur.com/5SOZ73E).
  * As soon as the desktop is available, open Windows Update, choose _Change Settings_, and set to _Never check for updates_
  * Commands in the 'Enable RDP' section don't work on Win7. Enabled RDP manually
  * Likewise, enabled v4 and v6 ICMP manually.
- * Updates are off.
+
  
  
 
