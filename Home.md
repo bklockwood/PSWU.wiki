@@ -30,6 +30,8 @@ There are a few other tools for this:
 	* It's just the ticket if you want to download updates *once* and apply them to multiple machines, without building a WSUS infrastructure.
 * [BatchPatch](http://batchpatch.com/)
  * Commercial software, I have not tried it.
+* [WuInstall](https://wuinstall.com/)
+ * Commercial software, I have not tried it.
 * [win-updates.ps1](https://github.com/joefitzgerald/packer-windows/blob/master/scripts/win-updates.ps1)
        * Looks to do the same thing as PSWU's install-allupdates script
        * Simpler, less modular.
