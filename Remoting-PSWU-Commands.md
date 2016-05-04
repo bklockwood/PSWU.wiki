@@ -8,7 +8,7 @@ The following PSWU cmdlets/functions have remoting:
 * Install-Update _(via Scheduled Task)_
 * Install-PSWU
 
-By _remoting_, I mean that you can specify a -Computername parameter, and the specified computer will execute the command. However, the indicated commands do what I call 'remoting via Scheduled task', which isn't what an experienced PowerShell user would expect. See the section below for more discussion.
+By _remoting_, I mean that you can specify a _-Computername_ parameter, and the specified computer will execute the command. However, the indicated commands do what I call 'remoting via Scheduled task', which isn't what an experienced PowerShell user would expect. See the section below for more discussion.
 
 ##### Remoting prerequisites
 
