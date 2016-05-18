@@ -12,8 +12,6 @@ These are links that I saved for help with developing PSWU. Not helpful to those
 * [Best Practices for Applying Service Packs, Hotfixes and Security Patches](https://technet.microsoft.com/en-us/library/cc750077.aspx) This may be out of date.
 * A quick script function I use while coding and debugging:
   * ````function reloadt7 {remove-module pswu;import-module pswu; Install-PSWU t7 -Verbose -Update}````
-
- 
- 
-[Checking](http://stackoverflow.com/a/9216035/2383) for last detect/download/install times.
+* Notes on how [wsusscn2.cab is structured](https://support.microsoft.com/en-us/kb/927745). Other helpful info about wsusscn2.cab is [here](https://support.microsoft.com/en-us/kb/926464). You download wsusscn2.cab [here](http://go.microsoft.com/fwlink/?LinkID=74689).
+* [Checking](http://stackoverflow.com/a/9216035/2383) for last detect/download/install times.
  
