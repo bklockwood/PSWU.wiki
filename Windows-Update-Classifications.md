@@ -11,3 +11,5 @@ Microsoft recommends that customers apply Important updates at the earliest oppo
 * **Moderate**	Impact of the vulnerability is mitigated to a significant degree by factors such as authentication requirements or applicability only to non-default configurations.
 Microsoft recommends that customers consider applying the security update.
 * **Low** Impact of the vulnerability is comprehensively mitigated by the characteristics of the affected component. Microsoft recommends that customers evaluate whether to apply the security update to the affected systems.
+
+[KB824684](https://support.microsoft.com/en-gb/kb/824684): Description of the standard terminology that is used to describe Microsoft software updates
